@@ -6,11 +6,12 @@ Course: CV5100 – Modelling, Uncertainty, and Data for Engineers
 
 *Written by: `pradeep, prakash, and sudheendra`*
 
-*Due: `Monday, Oct 5, 2025`*
+*Due: `Monday, Oct 15, 2025`*
 
 🚀 Overview
 
 This repository contains Assignment 9 covering fourier series.  
+
 
 
 
