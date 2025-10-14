@@ -1,7 +1,6 @@
-📘 Assignment 7 – CV5100: MUDE (IIT Madras)
+📘 Assignment 9 – CV5100: MUDE (IIT Madras)
 
-Topic: Regression and model diagnostics
-
+Topic: Signal Processing: Fourier Series
 Course: CV5100 – Modelling, Uncertainty, and Data for Engineers
 
 
@@ -11,7 +10,8 @@ Course: CV5100 – Modelling, Uncertainty, and Data for Engineers
 
 🚀 Overview
 
-This repository contains Assignment 7 covering regression and model diagnostics.  
+This repository contains Assignment 9 covering fourier series.  
+
 
 
 
