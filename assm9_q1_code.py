@@ -28,7 +28,6 @@ def task1_load_and_plot(filename):
     plt.ylabel('Applied Force (N)')
     plt.title(f'Applied Force vs Time ({filename})')
     plt.grid(True)
-    plt.show()
     
     # YOUR CODE HERE: hint : you can use np.max of np.abs
     amplitude = 
@@ -52,12 +51,11 @@ def task2_extract_one_period(tspan, force, T0):
     f_one_period = force[indices]
     
     plt.figure(figsize=(10,4))
-    plt.plot(t_one_period, f_one_period, 'r')
+    plt.plot(t_one_period, f_one_period, 'r', linewidth=2)
     plt.xlabel('Time (s)')
     plt.ylabel('Force (N)')
     plt.title('Force over One Period')
     plt.grid(True)
-    plt.show()
     
     return t_one_period, f_one_period
 
@@ -70,75 +68,72 @@ def task3_fourier_coefficients(t_one_period, f_one_period, T0, N=15):
     
     # YOUR CODE HERE : hint: look at the expression given in the assignment
     a0 = 
-    an = np.zeros(N)
-    bn = np.zeros(N)
+    aj = np.zeros(N)
+    bj = np.zeros(N)
     
     # YOUR CODE HERE: hint: look at the expression given in the assignment
-    for n in range(1, N+1):
-        an[n-1] = 
-        bn[n-1] = 
+    for j in range(1, N+1):
+        aj[j-1] = 
+        bj[j-1] = 
     
     plt.figure(figsize=(10,4))
-    plt.stem(range(1, N+1), an, basefmt=" ")
-    plt.xlabel('n')
-    plt.ylabel('a_n')
-    plt.title('Fourier Coefficients a_n')
+    plt.stem(range(1, N+1), aj, basefmt=" ")
+    plt.xlabel('j')
+    plt.ylabel('a_j')
+    plt.title('Fourier Coefficients a_j')
     plt.grid(True)
-    plt.show()
 
     plt.figure(figsize=(10,4))
-    plt.stem(range(1, N+1), bn, basefmt=" ")
-    plt.xlabel('n')
-    plt.ylabel('b_n')
-    plt.title('Fourier Coefficients b_n')
+    plt.stem(range(1, N+1), bj, basefmt=" ")
+    plt.xlabel('j')
+    plt.ylabel('b_j')
+    plt.title('Fourier Coefficients b_j')
     plt.grid(True)
-    plt.show()
     
     f_recon = np.zeros(np.size(f_one_period));
     f_recon = a0;
-    for n in range(1, N+1):
-        omega = 2*np.pi*n/T0
-        f_recon += an[n-1] * np.cos(omega*t_one_period) + bn[n-1] * np.sin(omega*t_one_period)
+    for j in range(1, N+1):
+        omega = 2*np.pi*j/T0
+        f_recon += aj[j-1] * np.cos(omega*t_one_period) + bj[j-1] * np.sin(omega*t_one_period)
     
     plt.figure(figsize=(10,4))
-    plt.plot(t_one_period,f_one_period, 'b')
-    plt.plot(t_one_period, f_recon, 'r--')
+    plt.plot(t_one_period,f_one_period, 'b', linewidth=2)
+    plt.plot(t_one_period, f_recon, 'r--', linewidth=2)
     plt.xlabel('Time (s)')
     plt.ylabel('Force')
     plt.title('Comparison of actual force and reconstructed force')
     plt.grid(True)
     plt.legend(['Original', 'Reconstructed'])
-    plt.show()
     
     
-    return a0, an, bn
+    return a0, aj, bj
 
 
 # ------------------------------------------------------------
 # Task 4: Compute SDOF response
 # ------------------------------------------------------------
-def task4_sdof_response(t_one_period, T0, an, bn, m=1.0, k=45.0, N=15):
+def task4_sdof_response(t_one_period, T0, aj, bj, m=1.0, k=45.0, N=15):
     
     omega_n = np.sqrt(k/m)
-    Xn = np.zeros(N)
-    Yn = np.zeros(N)
+    Xj = np.zeros(N)
+    Yj = np.zeros(N)
     x_t = np.zeros_like(t_one_period)
     
-    for n in range(1, N+1):
-        omega = 2*np.pi*n/T0
+    for j in range(1, N+1):
+        omega = 2*np.pi*j/T0
     # YOUR CODE HERE: hint: look at the expression given in the assignment
-        Xn[n-1] = 
-        Yn[n-1] = 
-        x_t += Xn[n-1] * np.cos(omega*t_one_period) + Yn[n-1] * np.sin(omega*t_one_period)
+        Xj[j-1] = 
+        Yj[j-1] = 
+        x_t += Xj[j-1] * np.cos(omega*t_one_period) + Yj[j-1] * np.sin(omega*t_one_period)
         
     
     plt.figure(figsize=(10,4))
-    plt.plot(t_one_period, x_t, 'g')
+    plt.plot(t_one_period, x_t, 'b', linewidth=2)
     plt.xlabel('Time (s)')
     plt.ylabel('Response x(t)')
     plt.title('SDOF System Response')
     plt.grid(True)
-    plt.show()
+    
     
     return x_t
 
@@ -148,9 +143,10 @@ def task4_sdof_response(t_one_period, T0, an, bn, m=1.0, k=45.0, N=15):
 # ------------------------------------------------------------
 def task5_repeat_forcing(filename, N=15):
     tspan, force, dt, T0 = task1_load_and_plot(filename)
+    T0 = 1/0.99
     t_one_period, f_one_period = task2_extract_one_period(tspan, force, T0)
-    a0, an, bn = task3_fourier_coefficients(t_one_period, f_one_period, T0, N)
-    x_t = task4_sdof_response(t_one_period, T0, an, bn)
+    a0, aj, bj = task3_fourier_coefficients(t_one_period, f_one_period, T0, N)
+    x_t = task4_sdof_response(t_one_period, T0, aj, bj) 
     return x_t
 
 
@@ -167,10 +163,10 @@ if __name__ == "__main__":
     # t_one_period, f_one_period = task2_extract_one_period(tspan, force1, T0)
     
     # TASK 3
-    # a0, an, bn = task3_fourier_coefficients(t_one_period, f_one_period, T0)
+    # a0, aj, bj = task3_fourier_coefficients(t_one_period, f_one_period, T0)
     
     # TASK 4
-    # x_t1 = task4_sdof_response(t_one_period, T0, an, bn)
+    # x_t1 = task4_sdof_response(t_one_period, T0, aj, bj)
     
     # === Forcing 2 ===
     # x_t2 = task5_repeat_forcing('forcing2.npz')
